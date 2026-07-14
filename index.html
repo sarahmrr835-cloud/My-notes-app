@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace Manager Pro</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-color: #ffffff;
+            --text-color: #1e293b;
+            --primary-color: #3b82f6;
+            --border-color: #e2e8f0;
+            --table-header: #f1f5f9;
+            --accent-color: #8b5cf6;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-color: #1e293b;
+            --text-color: #f8fafc;
+            --border-color: #334155;
+            --table-header: #1e293b;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #cbd5e1;
+            color: #64748b;
+        }
+
+        .badge.healthy {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--card-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* شريط المساعد الذكي والمكافآت المميز */
+        .ai-companion-bar {
+            background: linear-gradient(135deg, #6366f1, var(--accent-color));
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-text {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .score-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .manager-form {
+            background: var(--card-color);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"],
+        select {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            width: 100%;
+        }
+
+        input[type="text"] {
+            flex: 2;
+        }
+
+        select {
+            flex: 1;
+        }
+
+        button#submit-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-color);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        th {
+            background-color: var(--table-header);
+            font-weight: 600;
+        }
+
+        code {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header-area">
+            <h1>Workspace Manager</h1>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">🌗 Dark Mode</button>
+                <span id="status-badge" class="badge">● Checking...</span>
+            </div>
+        </div>
+
+        <!-- المساعد الذكي المتميز الجديد -->
+        <div class="ai-companion-bar">
+            <div class="ai-text" id="aiMessage">💡 Welcome back! Ready to organize your tasks today?</div>
+            <div class="score-badge" id="scoreDisplay">Level 1 (0 XP)</div>
+        </div>
+
+        <div class="manager-form">
+            <div class="form-group">
+                <input type="text" id="item-name" placeholder="Type your note or task here...">
+                <select id="item-priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <input type="color" id="item-color" value="#ffffff"
+                    style="width: 60px; height: 45px; padding: 0; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; flex: none;">
+            </div>
+            <button id="submit-btn">Save Item</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="items-table-body"></tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
